@@ -22,12 +22,19 @@
 - [x] Error masking and `ErrorObserver`
 - [x] Unified error callbacks (`*Request`, `*Response`, `error`)
 
-## Next
+## Candidates for the next release
 
-- Path-scoped middleware
-- Nested route groups
-- Matched route pattern metadata for observability
-- First-party logging/request ID/CORS middleware
+These are open proposals. Check the linked discussion before starting work.
+
+- [Path-scoped middleware](https://github.com/go-golpher/golpher/issues/8)
+- [Nested route groups](https://github.com/go-golpher/golpher/issues/9)
+- [Matched route pattern metadata for observability](https://github.com/go-golpher/golpher/issues/10)
+- [First-party logging, request ID and CORS middleware](https://github.com/go-golpher/golpher/issues/12)
+- [Wildcard behavior and edge cases](https://github.com/go-golpher/golpher/issues/11)
+- [Middleware behavior on unmatched routes](https://github.com/go-golpher/golpher/issues/22)
+
+## Longer-term ideas
+
 - Streaming helpers while preserving `http.Flusher`
 - More response helpers: file, download, HTML
 - Request binding helpers for form, headers, and params

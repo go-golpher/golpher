@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private security reports
+    url: https://github.com/go-golpher/golpher/blob/main/SECURITY.md
+    about: Follow the private reporting instructions before sharing any details.
+  - name: Go API reference
+    url: https://pkg.go.dev/github.com/go-golpher/golpher
+    about: Look up exported types, functions and methods.

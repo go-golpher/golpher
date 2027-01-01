@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+<p align="center"><strong>English</strong> · <a href="docs/i18n/README.pt-BR.md">Português</a> · <a href="docs/i18n/README.zh-CN.md">简体中文</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.ko.md">한국어</a></p>
+
 <p align="center">
   <strong>Express-style routing. Standard Go HTTP.</strong><br>
   A small web framework built on <code>net/http</code> with zero external dependencies.
@@ -13,6 +15,7 @@
 <p align="center">
   <a href="https://github.com/go-golpher/golpher/actions/workflows/ci.yml"><img src="https://github.com/go-golpher/golpher/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://pkg.go.dev/github.com/go-golpher/golpher"><img src="https://pkg.go.dev/badge/github.com/go-golpher/golpher.svg" alt="Go Reference"></a>
+  <a href="https://github.com/go-golpher/golpher/releases"><img src="https://img.shields.io/github/v/release/go-golpher/golpher" alt="Latest release"></a>
   <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.23.6%2B-007D9C" alt="Go 1.23.6+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2256A5" alt="MIT"></a>
 </p>
@@ -35,7 +38,7 @@ With Go 1.23.6 or later, create a small application.
 ```sh
 mkdir hello-golpher && cd hello-golpher
 go mod init example.com/hello-golpher
-go get github.com/go-golpher/golpher@main
+go get github.com/go-golpher/golpher@v0.1.0
 ```
 
 Save this as `main.go`.
@@ -93,6 +96,10 @@ Use this block **in place of** the last line in `main`. Register all routes and 
 | Test an endpoint without opening a port | [`httptest` examples](docs/testing.md) |
 
 ## Documentation
+
+[FAQ](docs/FAQ.md) · [ServeMux comparison](docs/COMPARISON.md) · [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](docs/BENCHMARKS.md) · [Changelog](CHANGELOG.md) · [Support](SUPPORT.md) · [Brand assets](docs/BRANDING.md)
+
+**From a clone** — run the [graceful shutdown example](examples/graceful-shutdown/README.md) to see an in-flight request finish after Ctrl+C.
 
 - [Getting started](docs/getting-started.md)
 - [Principles and architecture](docs/principles.md)
