@@ -1,0 +1,36 @@
+name: Bug report
+description: Report unexpected behavior with a minimal Go reproduction
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: Remove secrets and personal data. For private security reports, follow [SECURITY.md](https://github.com/go-golpher/golpher/blob/main/SECURITY.md).
+- type: textarea
+  id: field-1
+  attributes:
+    label: Environment
+    description: Go version, Golpher tag or commit, OS and architecture.
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: Reproduction
+    description: Include the smallest runnable program or httptest and the exact request.
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Expected behavior
+    description: What response did you expect?
+  validations:
+    required: true
+- type: textarea
+  id: field-4
+  attributes:
+    label: Actual behavior
+    description: Include the observed response or error.
+  validations:
+    required: true

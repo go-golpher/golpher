@@ -1,0 +1,24 @@
+name: Inactive work report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '14 7 * * 1'
+permissions:
+  issues: read
+  pull-requests: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: List open items idle for 60 days without changing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          cutoff=$(date -u -d '60 days ago' +%FT%TZ)
+          echo "## Issues and PRs last updated before $cutoff" >> "$GITHUB_STEP_SUMMARY"
+          gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" |
+            jq -r --arg date "$cutoff" '.[] | select(.updated_at < $date) |
+              "- [\(if .pull_request then "PR" else "Issue" end) #\(.number)](\(.html_url)) · \(.updated_at)"' >> "$GITHUB_STEP_SUMMARY"

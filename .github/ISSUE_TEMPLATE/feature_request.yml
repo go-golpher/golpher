@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a concrete API or behavior change
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: Remove secrets and personal data. For private security reports, follow [SECURITY.md](https://github.com/go-golpher/golpher/blob/main/SECURITY.md).
+- type: textarea
+  id: field-1
+  attributes:
+    label: Use case
+    description: What are you building, and what limitation did you encounter?
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: Proposed behavior
+    description: Sketch the smallest API change and one test that would demonstrate it.
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Compatibility
+    description: Describe the effect on existing callers and net/http integrations.
+  validations:
+    required: false

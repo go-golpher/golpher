@@ -1,0 +1,36 @@
+name: Performance regression
+description: Compare a reproducible workload on two revisions
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: Remove secrets and personal data. For private security reports, follow [SECURITY.md](https://github.com/go-golpher/golpher/blob/main/SECURITY.md).
+- type: input
+  id: field-1
+  attributes:
+    label: Revisions
+    description: Baseline and affected commit IDs or versions.
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: Environment
+    description: Go version, CPU, OS, architecture and GOMAXPROCS.
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Workload
+    description: Give the benchmark command and setup. See docs/BENCHMARKS.md.
+  validations:
+    required: true
+- type: textarea
+  id: field-4
+  attributes:
+    label: Measurements
+    description: Include repeated samples with ns/op, B/op and allocs/op where applicable.
+  validations:
+    required: true

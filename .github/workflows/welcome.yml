@@ -1,0 +1,24 @@
+name: Welcome first-time contributors
+on:
+  pull_request_target:
+    types: [opened]
+permissions:
+  pull-requests: write
+  issues: read
+jobs:
+  welcome:
+    if: github.event.pull_request.user.type == 'User' && (github.event.pull_request.author_association == 'FIRST_TIME_CONTRIBUTOR' || github.event.pull_request.author_association == 'FIRST_TIMER')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      # Metadata only. Never check out or execute PR code in this workflow.
+      - name: Thank the author once
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.number }}
+        run: |
+          comments=$(gh api --paginate "repos/$GH_REPO/issues/$PR/comments" --jq '.[] | select(.user.login=="github-actions[bot]") | .body')
+          if [[ "$comments" == *"<!-- golpher-welcome -->"* ]]; then exit 0; fi
+          gh pr comment "$PR" --body "Thanks for your first Golpher PR! Please link the issue and include your test results, or describe how you checked a documentation change. See our [contribution guide](https://github.com/$GH_REPO/blob/main/CONTRIBUTING.md). <!-- golpher-welcome -->"

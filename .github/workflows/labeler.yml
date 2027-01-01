@@ -1,0 +1,28 @@
+name: Label pull requests
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  pull-requests: write
+  issues: write
+jobs:
+  labels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      # Read file names only. Do not check out the head branch or run submitted code.
+      - name: Add matching labels without replacing manual labels
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.number }}
+        run: |
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename')
+          labels=()
+          if grep -Eq '(^docs/|\.md$)' <<< "$files"; then labels+=(-F 'labels[]=documentation'); fi
+          if grep -Eq '^\.github/workflows/' <<< "$files"; then labels+=(-F 'labels[]=github_actions'); fi
+          if grep -Eq '(^|/)go\.(mod|sum)$|^\.github/dependabot\.yml$' <<< "$files"; then labels+=(-F 'labels[]=dependencies'); fi
+          if (( ${#labels[@]} )); then
+            gh api --method POST "repos/$REPO/issues/$PR/labels" "${labels[@]}" --silent
+          fi

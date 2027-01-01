@@ -1,0 +1,29 @@
+name: Documentation
+description: Report a missing or unclear section of an English guide
+labels:
+- documentation
+body:
+- type: markdown
+  attributes:
+    value: Remove secrets and personal data. For private security reports, follow [SECURITY.md](https://github.com/go-golpher/golpher/blob/main/SECURITY.md).
+- type: input
+  id: field-1
+  attributes:
+    label: Page or section
+    description: Link the guide or give its repository path.
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: Problem
+    description: What did you expect to learn? Which step was confusing?
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Proposed improvement
+    description: Include suggested wording or verified commands.
+  validations:
+    required: false

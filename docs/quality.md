@@ -74,3 +74,7 @@ Documentation should be:
 - explicit about contracts and edge cases;
 - aligned with `net/http` terminology;
 - clear about what belongs in the core package and what should remain an adapter.
+
+## Project workflows
+
+See [repository automation](automation.md) for triggers, reports, release drafts and community forms.

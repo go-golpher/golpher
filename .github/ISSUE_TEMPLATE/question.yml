@@ -1,0 +1,29 @@
+name: Usage question
+description: Get help with a specific Golpher integration
+labels:
+- question
+body:
+- type: markdown
+  attributes:
+    value: Remove secrets and personal data. For private security reports, follow [SECURITY.md](https://github.com/go-golpher/golpher/blob/main/SECURITY.md).
+- type: textarea
+  id: field-1
+  attributes:
+    label: Goal
+    description: What should your application do?
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: What you tried
+    description: Include Go and Golpher versions, a short snippet and the result.
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Related documentation
+    description: Which guides did you consult?
+  validations:
+    required: false

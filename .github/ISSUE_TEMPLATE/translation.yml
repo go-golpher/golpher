@@ -1,0 +1,36 @@
+name: Translation
+description: Improve a localized guide or propose a new language
+labels:
+- documentation
+body:
+- type: markdown
+  attributes:
+    value: Remove secrets and personal data. For private security reports, follow [SECURITY.md](https://github.com/go-golpher/golpher/blob/main/SECURITY.md).
+- type: input
+  id: field-1
+  attributes:
+    label: Language and locale
+    description: For example, Portuguese (pt-BR).
+  validations:
+    required: true
+- type: input
+  id: field-2
+  attributes:
+    label: English source
+    description: Link to the original section or file.
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Proposed change
+    description: Name the translated file and explain the correction, or propose a new locale.
+  validations:
+    required: true
+- type: textarea
+  id: field-4
+  attributes:
+    label: Review
+    description: Can you translate or review this language? See docs/i18n/README.md.
+  validations:
+    required: false

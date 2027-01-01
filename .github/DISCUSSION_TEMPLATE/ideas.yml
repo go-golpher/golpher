@@ -1,0 +1,25 @@
+body:
+- type: markdown
+  attributes:
+    value: Remove secrets and personal data. For private security reports, follow [SECURITY.md](https://github.com/go-golpher/golpher/blob/main/SECURITY.md).
+- type: textarea
+  id: field-1
+  attributes:
+    label: What would this enable?
+    description: Describe the problem and who runs into it.
+  validations:
+    required: true
+- type: textarea
+  id: field-2
+  attributes:
+    label: Possible approach
+    description: How might it work alongside net/http?
+  validations:
+    required: true
+- type: textarea
+  id: field-3
+  attributes:
+    label: Alternatives
+    description: What have you tried so far?
+  validations:
+    required: false
